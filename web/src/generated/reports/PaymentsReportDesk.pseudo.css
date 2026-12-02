@@ -1,0 +1,9 @@
+/* GENERATED from "specs/013-tvastra-reports/design/canvas/PaymentsReportDesk.dc.html" — helmet + pseudo-state styles. */
+body{margin:0}
+.ui-btn{white-space:nowrap}
+.rep-nav{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-5);border-bottom:1px solid var(--border-subtle)}
+.rep-nav a{padding:var(--sp-2) 0 var(--sp-3);font-size:var(--ft-3);line-height:1.272;text-decoration:none;white-space:nowrap;color:var(--text-muted);border-bottom:1.5px solid transparent}
+.rep-nav a.is-on{color:var(--text-heading);font-weight:600;border-bottom-color:var(--accent)}
+a{color:var(--text-link)}a:hover{color:var(--text-link-hover)}
+.tv-fold summary{list-style:none}
+.tv-fold summary::-webkit-details-marker{display:none}

@@ -1,0 +1,4 @@
+/* GENERATED from "specs/004-tvastra-shared/design/canvas/ViewFmDesk.dc.html" — helmet + pseudo-state styles. */
+body{margin:0}
+a{color:var(--text-link)}a:hover{color:var(--text-link-hover)}
+.tv-fold summary{list-style:none}.tv-fold summary::-webkit-details-marker{display:none}

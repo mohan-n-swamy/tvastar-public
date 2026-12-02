@@ -1,0 +1,21 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: tvastar-restore-drill
+  namespace: ops
+spec:
+  backoffLimit: 0
+  ttlSecondsAfterFinished: 86400
+  template:
+    spec:
+      serviceAccountName: tvastar-sa
+      restartPolicy: Never
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+      containers:
+        - name: drill
+          image: 000000000000.dkr.ecr.ap-south-1.amazonaws.com/tvastar-migrator:<GIT_SHA>
+          command: ["bash", "ops/restore-drill.sh"]
+          envFrom:
+            - secretRef: { name: tvastar-migrator-secret }

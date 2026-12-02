@@ -1,0 +1,19 @@
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: tvastar-api-pdb
+  namespace: ops
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels: { app.kubernetes.io/name: tvastar-api }
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: tvastar-web-pdb
+  namespace: ops
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels: { app.kubernetes.io/name: tvastar-web }

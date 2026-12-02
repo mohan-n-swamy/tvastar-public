@@ -1,0 +1,28 @@
+{
+  "name": "@tvastar/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/main.ts",
+    "build": "tsc --target ES2023 --lib ES2023 --module NodeNext --moduleResolution NodeNext --strict --noUncheckedIndexedAccess --noImplicitReturns --noFallthroughCasesInSwitch --forceConsistentCasingInFileNames --skipLibCheck --esModuleInterop --resolveJsonModule --declaration --sourceMap --rootDir src --outDir dist $(find src -name '*.ts')",
+    "typecheck": "tsc --noEmit --target ES2023 --lib ES2023 --module NodeNext --moduleResolution NodeNext --strict --noUncheckedIndexedAccess --noImplicitReturns --noFallthroughCasesInSwitch --forceConsistentCasingInFileNames --skipLibCheck --esModuleInterop --resolveJsonModule $(find src -name '*.ts')",
+    "test": "vitest run --pool=forks --poolOptions.forks.singleFork=true --testTimeout=60000"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.726.1",
+    "@aws-sdk/s3-request-presigner": "^3.726.1",
+    "@fastify/cookie": "^11.0.2",
+    "@fastify/cors": "^10.0.2",
+    "@tvastar/contracts": "workspace:*",
+    "@tvastar/core": "workspace:*",
+    "@tvastar/db": "workspace:*",
+    "exceljs": "^4.4.0",
+    "fastify": "^5.2.1",
+    "jose": "^5.9.6",
+    "pdf-lib": "^1.17.1",
+    "sharp": "^0.35.6",
+    "xlsx": "^0.18.5",
+    "zod": "^3.24.1"
+  }
+}

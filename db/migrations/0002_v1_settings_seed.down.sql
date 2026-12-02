@@ -1,0 +1,1 @@
+-- IRREVERSIBLE: append-only versioned Settings history seed (D3, E5)

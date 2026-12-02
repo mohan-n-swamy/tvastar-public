@@ -1,0 +1,8 @@
+/* GENERATED from "specs/012-tvastra-master/design/canvas/MasterUpkeep.dc.html" — helmet + pseudo-state styles. */
+body{margin:0}
+.ui-btn{white-space:nowrap}
+a{color:var(--text-link)}a:hover{color:var(--text-link-hover)}
+.s-nav a{color:var(--text-muted);font-weight:400;border-bottom:2px solid transparent}
+.s-nav a[data-active="true"]{color:var(--text-heading);font-weight:600;border-bottom:2px solid var(--accent)}
+.tv-fold summary{list-style:none}
+.tv-fold summary::-webkit-details-marker{display:none}

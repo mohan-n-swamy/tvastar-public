@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: tvastar-api
+  namespace: ops
+  labels: { app.kubernetes.io/part-of: tvastar }
+spec:
+  selector: { app.kubernetes.io/name: tvastar-api }
+  ports: [{ name: http, port: 3001, targetPort: http }]

@@ -1,0 +1,20 @@
+{
+  "name": "@tvastar/worker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/main.ts",
+    "build": "tsc --target ES2023 --lib ES2023 --module NodeNext --moduleResolution NodeNext --strict --noUncheckedIndexedAccess --noImplicitReturns --noFallthroughCasesInSwitch --forceConsistentCasingInFileNames --skipLibCheck --esModuleInterop --resolveJsonModule --declaration --sourceMap --rootDir src --outDir dist $(find src -name '*.ts')",
+    "typecheck": "tsc --noEmit --target ES2023 --lib ES2023 --module NodeNext --moduleResolution NodeNext --strict --noUncheckedIndexedAccess --noImplicitReturns --noFallthroughCasesInSwitch --forceConsistentCasingInFileNames --skipLibCheck --esModuleInterop --resolveJsonModule $(find src -name '*.ts')",
+    "test": "vitest run --pool=forks --poolOptions.forks.singleFork=true"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.726.1",
+    "@tvastar/ai": "workspace:*",
+    "@tvastar/contracts": "workspace:*",
+    "@tvastar/core": "workspace:*",
+    "@tvastar/db": "workspace:*",
+    "zod": "^3.24.1"
+  }
+}

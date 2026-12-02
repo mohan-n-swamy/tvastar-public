@@ -1,0 +1,9 @@
+/* GENERATED from "specs/004-tvastra-shared/design/canvas/InfoTip.dc.html" — helmet + pseudo-state styles. */
+body{margin:0}
+.sc-host[data-sc-name="InfoTip"]{display:inline-flex;align-items:center;vertical-align:middle;line-height:1}
+.tv-tip-btn{padding:0;margin:0;border:0;background:transparent;color:var(--text-muted);display:inline-flex;align-items:center;justify-content:center;width:20.4px;height:20.4px;border-radius:var(--radius-circle);cursor:pointer;position:relative;vertical-align:middle;line-height:1;flex-shrink:0}
+.tv-tip-btn:hover,.tv-tip-btn:focus-visible,.tv-tip-btn[aria-expanded="true"]{color:var(--text-heading)}
+.tv-tip-btn:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px}
+.tv-tip-btn::before{content:"";position:absolute;inset:calc(var(--sp-2) * -1)}
+@media (pointer:coarse){.tv-tip-btn::before{inset:calc(var(--sp-4) * -1)}}
+.tv-tip-panel::before{content:"";position:absolute;inset:calc(var(--sp-3) * -1);z-index:-1}

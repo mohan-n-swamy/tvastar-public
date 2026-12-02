@@ -1,0 +1,15 @@
+[
+  {"tab": "Civil & Interiors", "code": "C-1", "boq_words": ["vinyl"], "legend": "FLOORING", "gfc_words": ["vinyl"], "qty": 204},
+  {"tab": "Civil & Interiors", "code": "C-6", "boq_words": ["floor tile"], "legend": "FLOORING", "gfc_words": ["cairo"], "qty": 200},
+  {"tab": "Civil & Interiors", "code": "C-6", "boq_words": ["sub way"], "legend": "FLOORING", "gfc_words": ["subway"], "qty": 14},
+  {"tab": "Civil & Interiors", "code": "C-7", "boq_words": ["granite"], "legend": "FLOORING", "gfc_words": ["granite"], "qty": 17},
+  {"tab": "Civil & Interiors", "code": "C-8", "boq_words": ["skirting"], "legend": "SKIRTING", "gfc_words": ["skirting"], "qty": 48},
+  {"tab": "Services", "code": "3.1", "boq_words": ["inside the store"], "legend": "LIGHTING", "gfc_words": ["20w"], "qty": 21},
+  {"tab": "Services", "code": "3.2", "boq_words": ["facade bulkhead bottom & toilet"], "legend": "LIGHTING", "gfc_words": ["18w"], "qty": 19},
+  {"tab": "Services", "code": "3.5", "boq_words": ["35mm linear"], "legend": "LIGHTING", "gfc_words": ["linear"], "qty": 43},
+  {"tab": "Services", "code": "1.0", "boq_words": ["hi wall"], "legend": "HVAC", "gfc_words": ["split ac"], "qty": 1},
+  {"tab": "Services", "code": "5.1", "boq_words": ["nvr"], "legend": "CCTV", "gfc_words": ["recorder"], "qty": 1},
+  {"tab": "Services", "code": "5.2", "boq_words": ["bullet"], "legend": "CCTV", "gfc_words": ["bullet"], "qty": 2},
+  {"tab": "Services", "code": "5.3", "boq_words": ["dome"], "legend": "CCTV", "gfc_words": ["dome"], "qty": 2},
+  {"tab": "Services", "code": "6.1", "boq_words": ["extinguisher"], "legend": "SLP", "gfc_words": ["extingusher"], "qty": 2}
+]

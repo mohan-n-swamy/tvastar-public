@@ -1,0 +1,1 @@
+-- IRREVERSIBLE: initial unified Tvastar schema (D3)

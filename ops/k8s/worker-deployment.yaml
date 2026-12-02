@@ -1,0 +1,49 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tvastar-worker
+  namespace: ops
+  labels:
+    app.kubernetes.io/name: tvastar-worker
+    app.kubernetes.io/part-of: tvastar
+spec:
+  replicas: 1
+  revisionHistoryLimit: 5
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels: { app.kubernetes.io/name: tvastar-worker }
+  template:
+    metadata:
+      labels: { app.kubernetes.io/name: tvastar-worker, app.kubernetes.io/part-of: tvastar }
+    spec:
+      serviceAccountName: tvastar-sa
+      terminationGracePeriodSeconds: 60
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        seccompProfile: { type: RuntimeDefault }
+      containers:
+        - name: worker
+          image: 000000000000.dkr.ecr.ap-south-1.amazonaws.com/tvastar-worker:<GIT_SHA>
+          ports: [{ name: health, containerPort: 3002 }]
+          envFrom:
+            - configMapRef: { name: tvastar-config }
+            - secretRef: { name: tvastar-worker-secrets }
+          resources:
+            requests: { cpu: "100m", memory: "256Mi" }
+            limits: { cpu: "500m", memory: "1024Mi" }
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: { drop: ["ALL"] }
+          volumeMounts:
+            - { name: tmp, mountPath: /tmp }
+          readinessProbe:
+            httpGet: { path: /readyz, port: health }
+            periodSeconds: 15
+          livenessProbe:
+            httpGet: { path: /healthz, port: health }
+            periodSeconds: 20
+      volumes:
+        - { name: tmp, emptyDir: { sizeLimit: 128Mi } }

@@ -1,0 +1,28 @@
+services:
+  postgres:
+    image: postgres:18-alpine
+    container_name: tvastar-pg18
+    environment:
+      POSTGRES_USER: tvastar_migrator
+      POSTGRES_PASSWORD: dev_migrator_password
+      POSTGRES_DB: tvastar_dev
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - tvastar_pg18_data:/var/lib/postgresql/data
+      - ./db/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tvastar_migrator -d tvastar_dev"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  mailpit:
+    image: axllent/mailpit:v1.21
+    container_name: tvastar-mailpit
+    ports:
+      - "127.0.0.1:1025:1025"
+      - "127.0.0.1:8025:8025"
+
+volumes:
+  tvastar_pg18_data:

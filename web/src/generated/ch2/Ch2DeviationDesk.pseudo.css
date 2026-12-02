@@ -1,0 +1,6 @@
+/* GENERATED from "specs/006-tvastra-ch2/design/canvas/Ch2DeviationDesk.dc.html" — helmet + pseudo-state styles. */
+body{margin:0}
+.ui-btn{white-space:nowrap}
+a{color:var(--text-link)}a:hover{color:var(--text-link-hover)}
+.tv-fold summary{list-style:none}
+.tv-fold summary::-webkit-details-marker{display:none}

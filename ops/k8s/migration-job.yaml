@@ -1,0 +1,21 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: tvastar-migration
+  namespace: ops
+spec:
+  backoffLimit: 0
+  ttlSecondsAfterFinished: 86400
+  template:
+    spec:
+      serviceAccountName: tvastar-sa
+      restartPolicy: Never
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+      containers:
+        - name: migrate
+          image: 000000000000.dkr.ecr.ap-south-1.amazonaws.com/tvastar-migrator:<GIT_SHA>
+          command: ["bash", "ops/apply-migration.sh", "--all", "--env", "pilot", "--pitr-timestamp", "$(PITR_TIMESTAMP)"]
+          envFrom:
+            - secretRef: { name: tvastar-migrator-secret }

@@ -1,0 +1,28 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: tvastar-config
+  namespace: ops
+  labels:
+    app.kubernetes.io/part-of: tvastar
+data:
+  TVASTAR_ENV: "pilot"
+  APP_ORIGIN: "https://tvastar.ops.example.org"
+  APP_BASE_URL: "https://tvastar.ops.example.org"
+  AWS_REGION: "ap-south-1"
+  STORAGE_BACKEND: "s3"
+  S3_BUCKET: "example-ops-bucket"
+  S3_PREFIX: "tvastar/"
+  PGSSLMODE: "require"
+  BEDROCK_MODE: "aws"
+  BEDROCK_ALLOW_BASE_PROFILES: "false"
+  BEDROCK_HAIKU_PROFILE_ARN: "<DEVOPS_TVASTAR_HAIKU_PROFILE_ARN>"
+  BEDROCK_SONNET_PROFILE_ARN: "<DEVOPS_TVASTAR_SONNET_PROFILE_ARN>"
+  AI_MONTHLY_BUDGET_USD: "50"
+  AUTH_ALLOWED_DOMAINS: "ops.example.org,ops.example.net"
+  MAIL_TRANSPORT: "<DEVOPS_MAIL_TRANSPORT>"
+  FINANCE_TRACKER_MODE: "manual"
+  WORKER_ASSISTANT_URL: "http://tvastar-worker.ops.svc.cluster.local:3002/internal/assistant"
+  WORKER_ENABLED_RELEASES: "R1,R2,R3"
+  EXPECTED_MIN_MIGRATION: "4"
+  LOG_LEVEL: "info"

@@ -1,0 +1,18 @@
+# Declarative Stage-Gate Checklist for Multi-Site Retail, Clinic & Dark-Store Build-Outs
+stages:
+  - code: 1010
+    name: "G1 — Property & Technical Due Diligence"
+    required_artifacts: ["structural_load_cert", "power_kva_sanction", "hvac_exhaust_route", "lease_loi"]
+    approver_role: "expansion_lead"
+  - code: 1020
+    name: "G2 — 3D Layout, MEP & Bill of Quantities (BOQ) Lock"
+    required_artifacts: ["floor_plan_dxf", "itemized_boq_csv", "three_bid_comparison"]
+    approver_role: "projects_director"
+  - code: 1030
+    name: "G3 — Civil, Electrical & Vendor Execution"
+    required_artifacts: ["milestone_photo_grid", "mep_pressure_test", "vendor_otp_signoff"]
+    approver_role: "site_engineer"
+  - code: 1040
+    name: "G4 — Snag Closure, Licensing & Operational Handover"
+    required_artifacts: ["zero_p0_snags", "fire_safety_noc", "it_network_up"]
+    approver_role: "operations_head"

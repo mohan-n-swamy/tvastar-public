@@ -1,0 +1,29 @@
+{
+  "name": "@tvastar/db",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsc --target ES2023 --lib ES2023 --module NodeNext --moduleResolution NodeNext --strict --noUncheckedIndexedAccess --noImplicitReturns --noFallthroughCasesInSwitch --forceConsistentCasingInFileNames --skipLibCheck --esModuleInterop --resolveJsonModule --declaration --declarationMap --sourceMap --rootDir src --outDir dist $(find src -name '*.ts')",
+    "typecheck": "tsc --target ES2023 --lib ES2023 --module NodeNext --moduleResolution NodeNext --strict --noUncheckedIndexedAccess --noImplicitReturns --noFallthroughCasesInSwitch --forceConsistentCasingInFileNames --skipLibCheck --esModuleInterop --resolveJsonModule --declaration --declarationMap --sourceMap --rootDir src --outDir dist $(find src -name '*.ts')",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@tvastar/contracts": "workspace:*",
+    "@tvastar/core": "workspace:*",
+    "pg": "^8.13.1"
+  },
+  "devDependencies": {
+    "@types/pg": "^8.11.10"
+  }
+}

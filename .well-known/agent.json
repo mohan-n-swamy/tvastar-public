@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "name": "tvastar-public",
+  "title": "Tvastar \u2014 Multi-Site Build-Out & Facilities Control Tower",
+  "description": "Multi-Site Retail, Clinic & Store Build-Out Control Tower: BOQ & 3D layout review, vendor-to-staff OTP hierarchy, HRMS sync adapter, and facilities ticketing.",
+  "license": "MIT",
+  "url": "https://mohan-n-swamy.github.io/repos/tvastar-public/",
+  "repository": "https://github.com/mohan-n-swamy/tvastar-public",
+  "documentationUrl": "https://mohan-n-swamy.github.io/repos/tvastar-public/llms-full.txt",
+  "llmsTxtUrl": "https://mohan-n-swamy.github.io/repos/tvastar-public/llms.txt",
+  "aiManifestUrl": "https://mohan-n-swamy.github.io/repos/tvastar-public/ai-manifest.json",
+  "capabilities": [
+    "TypeScript monorepo (`packages/core`, `packages/contracts`, `packages/db`, `api/`, `worker/`, `web/`) with strict boundary parsing and integer currency math.",
+    "Dual-hierarchy auth (`api/src/http/google-auth.ts` + `otp-auth.ts`) backed by PostgreSQL Row-Level Security (`RLS`) and immutable audit logs.",
+    "Automated BOQ checker (`boqcheck/`) and declarative stage-gate definitions (`stage-gates/site_buildout_gates.yaml`).",
+    "Post-handover Facilities SLA & SOS breach evaluator (`facilities_radar/sla_radar.py`) + synthetic database seed (`db/seeds/synthetic-seed.ts`)."
+  ],
+  "keywords": [
+    "control-tower",
+    "retail-operations",
+    "site-deployment",
+    "facility-management",
+    "construction-management",
+    "boq",
+    "project-management",
+    "typescript",
+    "react",
+    "open-source"
+  ]
+}

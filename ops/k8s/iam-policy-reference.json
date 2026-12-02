@@ -1,0 +1,36 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "TvastarS3PrefixReadWrite",
+      "Effect": "Allow",
+      "Action": ["s3:GetObject", "s3:PutObject", "s3:DeleteObject", "s3:HeadObject"],
+      "Resource": "arn:aws:s3:::example-ops-bucket/tvastar/*"
+    },
+    {
+      "Sid": "TvastarS3PrefixListOnly",
+      "Effect": "Allow",
+      "Action": ["s3:ListBucket"],
+      "Resource": "arn:aws:s3:::example-ops-bucket",
+      "Condition": { "StringLike": { "s3:prefix": ["tvastar/*"] } }
+    },
+    {
+      "Sid": "TvastarBedrockIndiaProfilesOnly",
+      "Effect": "Allow",
+      "Action": ["bedrock:InvokeModel", "bedrock:InvokeModelWithResponseStream"],
+      "Resource": [
+        "arn:aws:bedrock:ap-south-1:000000000000:application-inference-profile/<TVASTAR_HAIKU_ID>",
+        "arn:aws:bedrock:ap-south-1:000000000000:application-inference-profile/<TVASTAR_SONNET_ID>"
+      ]
+    },
+    {
+      "Sid": "DenyNonIndiaOrOtherBedrock",
+      "Effect": "Deny",
+      "Action": ["bedrock:InvokeModel", "bedrock:InvokeModelWithResponseStream"],
+      "NotResource": [
+        "arn:aws:bedrock:ap-south-1:000000000000:application-inference-profile/<TVASTAR_HAIKU_ID>",
+        "arn:aws:bedrock:ap-south-1:000000000000:application-inference-profile/<TVASTAR_SONNET_ID>"
+      ]
+    }
+  ]
+}

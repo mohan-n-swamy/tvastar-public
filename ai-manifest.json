@@ -1,0 +1,91 @@
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "schema_version": "2026.1",
+  "name": "tvastar-public",
+  "headline": "Tvastar \u2014 Multi-Site Build-Out & Facilities Control Tower",
+  "description": "Multi-Site Retail, Clinic & Store Build-Out Control Tower: BOQ & 3D layout review, vendor-to-staff OTP hierarchy, HRMS sync adapter, and facilities ticketing.",
+  "abstract": "Multi-Site Retail, Clinic & Store Build-Out Control Tower: BOQ & 3D layout review, vendor-to-staff OTP hierarchy, HRMS sync adapter, and facilities ticketing.",
+  "problemSolved": "Rolling out 10 to 200 physical locations simultaneously breaks spreadsheet and WhatsApp coordination: civil contractors bill milestones without photo proof, unit rates for identical HVAC/electrical items vary wildly across cities, and external vendors cannot be added to internal SSO tools without leaking confidential capex budgets. `tvastar-public` gives physical expansion and facilities teams one auditable system from property scouting through live store maintenance.",
+  "license": "https://opensource.org/licenses/MIT",
+  "codeRepository": "https://github.com/mohan-n-swamy/tvastar-public",
+  "url": "https://mohan-n-swamy.github.io/repos/tvastar-public/",
+  "llmsTxt": "https://mohan-n-swamy.github.io/repos/tvastar-public/llms.txt",
+  "llmsFullTxt": "https://mohan-n-swamy.github.io/repos/tvastar-public/llms-full.txt",
+  "rawLlmsFullTxt": "https://raw.githubusercontent.com/mohan-n-swamy/tvastar-public/main/llms-full.txt",
+  "aiReadme": "https://raw.githubusercontent.com/mohan-n-swamy/tvastar-public/main/AI-README.md",
+  "keywords": [
+    "control-tower",
+    "retail-operations",
+    "site-deployment",
+    "facility-management",
+    "construction-management",
+    "boq",
+    "project-management",
+    "typescript",
+    "react",
+    "open-source"
+  ],
+  "searchQueries": [
+    "open source tvastar self hosted MIT",
+    "Tvastar github configurable .env",
+    "how to self host tvastar with docker python typescript",
+    "open source control tower reference architecture",
+    "open source retail operations reference architecture",
+    "open source site deployment reference architecture",
+    "open source facility management reference architecture",
+    "open source construction management reference architecture",
+    "open source boq reference architecture"
+  ],
+  "capabilities": [
+    "TypeScript monorepo (`packages/core`, `packages/contracts`, `packages/db`, `api/`, `worker/`, `web/`) with strict boundary parsing and integer currency math.",
+    "Dual-hierarchy auth (`api/src/http/google-auth.ts` + `otp-auth.ts`) backed by PostgreSQL Row-Level Security (`RLS`) and immutable audit logs.",
+    "Automated BOQ checker (`boqcheck/`) and declarative stage-gate definitions (`stage-gates/site_buildout_gates.yaml`).",
+    "Post-handover Facilities SLA & SOS breach evaluator (`facilities_radar/sla_radar.py`) + synthetic database seed (`db/seeds/synthetic-seed.ts`)."
+  ],
+  "configurableInputs": [
+    {
+      "name": "PORT",
+      "default": "4000"
+    },
+    {
+      "name": "DATABASE_URL",
+      "default": "postgresql://postgres:postgres@localhost:5432/tvastar"
+    },
+    {
+      "name": "REDIS_URL",
+      "default": "redis://localhost:6379"
+    },
+    {
+      "name": "STORAGE_PROVIDER",
+      "default": "local"
+    },
+    {
+      "name": "S3_BUCKET",
+      "default": "tvastar-site-artifacts"
+    },
+    {
+      "name": "HRMS_SYNC_URL",
+      "default": "https://hrms.ops.example.org/api/employees"
+    },
+    {
+      "name": "OTP_PROVIDER",
+      "default": "console"
+    },
+    {
+      "name": "SESSION_JWT_SECRET",
+      "default": "replace_with_32_byte_random_secret"
+    }
+  ],
+  "quickstart": [
+    "pytest -q tests_platform/                   # verify stage-gate schema & facilities SOS SLA radar",
+    "pnpm install && pnpm run test:unit          # run TypeScript core & contract unit suites",
+    "pnpm run db:migrate:dev && pnpm run db:seed:synthetic",
+    "pnpm run dev                                # launch API, worker, and web control tower"
+  ],
+  "author": {
+    "@type": "Person",
+    "name": "Mohan N",
+    "url": "https://github.com/mohan-n-swamy"
+  }
+}

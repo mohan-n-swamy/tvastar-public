@@ -1,0 +1,31 @@
+{
+  "name": "tvastar-monorepo",
+  "private": true,
+  "packageManager": "pnpm@9.15.4",
+  "engines": {
+    "node": ">=24.0.0 <25"
+  },
+  "scripts": {
+    "dev": "pnpm --parallel --filter @tvastar/api --filter @tvastar/web --filter @tvastar/worker dev",
+    "build": "pnpm -r --workspace-concurrency=2 build",
+    "typecheck": "pnpm -r --workspace-concurrency=2 typecheck",
+    "lint": "biome check packages api worker web && bash ops/lint-guards.sh",
+    "format:check": "biome format --check packages api worker web",
+    "db:migrate:dev": "bash ops/apply-migration.sh --all --env dev",
+    "db:migrate:test": "bash ops/apply-migration.sh --all --env test",
+    "db:seed:synthetic": "pnpm --filter @tvastar/db exec tsx ../../db/seeds/synthetic-seed.ts",
+    "test:unit": "pnpm --workspace-concurrency=2 --filter @tvastar/core --filter @tvastar/contracts --filter @tvastar/ai test",
+    "test:api": "TVASTAR_REQUIRE_TEST_DB=true pnpm --workspace-concurrency=1 --filter @tvastar/api --filter @tvastar/worker test",
+    "test:e2e": "pnpm --filter @tvastar/web test:e2e",
+    "screens": "node ops/dc-to-tsx.mjs",
+    "check:screens": "bash ops/check-screens.sh",
+    "check:all": "bash ops/check-all.sh"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^1.9.4",
+    "@types/node": "^22.10.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^3.0.4"
+  }
+}
