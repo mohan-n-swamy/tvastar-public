@@ -1,5 +1,7 @@
 # Tvastar — Multi-Site Build-Out & Facilities Control Tower
 
+[![Start](https://github.com/mohan-n-swamy/tvastar-public/actions/workflows/start.yml/badge.svg)](https://github.com/mohan-n-swamy/tvastar-public/actions/workflows/start.yml)
+
 A full-stack multi-site retail, clinic, and store build-out control tower combining stage-gate technical due diligence (`G1-G4`), automated Bill-of-Quantities (`BOQ`) variance checking, dual-hierarchy authentication (OIDC SSO for internal staff + scoped OTP for external contractors), PostgreSQL Row-Level Security, and a post-launch Facilities SOS SLA radar.
 
 ![Tvastar — Multi-Site Build-Out & Facilities Control Tower Overview](docs/screens/overview.png)
@@ -17,17 +19,20 @@ Rolling out 10 to 200 physical locations simultaneously breaks spreadsheet and W
 - Automated BOQ checker (`boqcheck/`) and declarative stage-gate definitions (`stage-gates/site_buildout_gates.yaml`).
 - Post-handover Facilities SLA & SOS breach evaluator (`facilities_radar/sla_radar.py`) + synthetic database seed (`db/seeds/synthetic-seed.ts`).
 
-## Quickstart (Under 5 Minutes)
+## Quickstart
 
 ```bash
-git clone https://github.com/mohan-n-swamy/tvastar-public.git
-cd tvastar-public
-cp .env.example .env
-pytest -q tests_platform/                   # verify stage-gate schema & facilities SOS SLA radar
-pnpm install && pnpm run test:unit          # run TypeScript core & contract unit suites
-pnpm run db:migrate:dev && pnpm run db:seed:synthetic
-pnpm run dev                                # launch API, worker, and web control tower
+git clone https://github.com/mohan-n-swamy/tvastar-public.git && cd tvastar-public && make start
 ```
+
+When it works, you see `2 passed` from `pytest` on `tests_platform/`, workspace packages build cleanly, and the `@tvastar/core`, `@tvastar/contracts`, and `@tvastar/ai` unit suites pass.
+
+Prerequisites: Python 3.10+ (with `venv` and `pip`), Node.js 24, `pnpm` 9 (or Corepack), `make`.
+
+Next:
+- Start local PostgreSQL and Mailpit: `docker compose up -d`
+- Load `.env`, run dev migrations, and seed synthetic data: `set -a && . ./.env && set +a && pnpm run db:migrate:dev && pnpm run db:seed:synthetic`
+- Launch the API, worker, and web control tower: `pnpm run dev`
 
 ## Configure for Your Organization
 
