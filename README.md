@@ -1,5 +1,7 @@
 # Tvastar — Multi-Site Build-Out & Facilities Control Tower
 
+[![Start](https://github.com/mohan-n-swamy/tvastar-public/actions/workflows/start.yml/badge.svg)](https://github.com/mohan-n-swamy/tvastar-public/actions/workflows/start.yml)
+
 A full-stack multi-site retail, clinic, and store build-out control tower combining stage-gate technical due diligence (`G1-G4`), automated Bill-of-Quantities (`BOQ`) variance checking, dual-hierarchy authentication (OIDC SSO for internal staff + scoped OTP for external contractors), PostgreSQL Row-Level Security, and a post-launch Facilities SOS SLA radar.
 
 ![Tvastar — Multi-Site Build-Out & Facilities Control Tower Overview](docs/screens/overview.png)
